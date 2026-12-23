@@ -1,66 +1,158 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syria Market - سوق سوريا</title>
+<title>سوق سوريا | Syria Market</title>
 <style>
-body{margin:0;font-family:Arial;background:#f3f7f6;color:#193b40}
-header{background:#087f67;color:white;padding:25px;text-align:center}
-h1{font-size:32px}
-nav{text-align:center;padding:18px;background:white}
-nav a{margin:10px;color:#087f67;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:45px 15px;background:#e1f1ec}
-.hero h2{font-size:28px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px}
-.item{background:white;padding:25px 10px;text-align:center;border-radius:12px;font-size:18px}
-footer{text-align:center;background:#173c42;color:white;padding:25px}
-button{background:#087f67;color:white;padding:12px 25px;border:0;border-radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#202b36}
+header{background:#087b62;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0 0 8px;font-size:27px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+button,a{cursor:pointer}
+nav button,.lang button{border:0;border-radius:8px;padding:9px 13px;background:white;color:#087b62;font-weight:bold}
+.lang{margin-top:15px}
+.container{max-width:950px;margin:20px auto;padding:12px}
+.welcome{text-align:center;background:white;padding:25px;border-radius:14px}
+.welcome h2{color:#087b62}
+.mainbtn{background:#087b62;color:white;border:0;border-radius:9px;padding:13px 22px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px;margin:20px 0}
+.category{background:white;border-radius:12px;padding:20px 10px;text-align:center;box-shadow:0 2px 8px #0001;font-size:17px}
+.category span{display:block;font-size:30px;margin-bottom:10px}
+.panel{background:white;padding:20px;border-radius:12px;margin:18px 0}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3d8;border-radius:8px;font-size:15px}
+.ad{background:white;border-radius:10px;padding:15px;margin:12px 0}
+footer{text-align:center;background:#123d35;color:white;padding:25px;margin-top:30px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
-<h1>SYRIA MARKET</h1>
-<p>سوق سوريا</p>
-</header>
-<nav>
-<a href="#">الرئيسية</a>
-<a href="#sections">الأقسام</a>
-<a href="#about">من نحن</a>
-<button onclick="toggleLang()">English / العربية</button>
-</nav>
-<section class="hero">
-<h2 id="title">كل سوريا في مكان واحد</h2>
-<p id="desc">بيع وشراء وخدمات وعقارات ووظائف</p>
-</section>
-<h2 style="text-align:center" id="sections">تصفح الأقسام</h2>
-<div class="categories">
-<div class="item">🛍️<br>بيع وشراء</div>
-<div class="item">🏠<br>عقارات</div>
-<div class="item">💼<br>وظائف</div>
-<div class="item">🔧<br>خدمات ومهن</div>
-<div class="item">🏪<br>محلات وشركات</div>
-<div class="item">🚗<br>سيارات</div>
+<h1>سوق سوريا</h1>
+<p>Syria Market | Bazara Sûriyê</p>
+<div class="lang">
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('ku')">Kurdî</button>
+<button onclick="setLang('en')">English</button>
 </div>
-<section id="about" style="text-align:center;padding:25px">
-<h2>Syria Market</h2>
-<p>منصة رقمية تجمع السوريين داخل سوريا وخارجها.</p>
+<nav>
+<button onclick="showHome()" id="homeNav">الرئيسية</button>
+<button onclick="showForm()" id="addNav">أضف إعلانك</button>
+</nav>
+</header>
+
+<main class="container">
+<section class="welcome" id="home">
+<h2 id="welcomeTitle">أهلاً بكم في سوق سوريا</h2>
+<p id="welcomeText">منصة تجمع البائعين والمشترين في جميع أنحاء سوريا.</p>
+<button class="mainbtn" onclick="showForm()" id="startBtn">أرسل إعلانك مجاناً</button>
 </section>
-<footer>© 2026 Syria Market - سوق سوريا</footer>
+
+<div class="grid" id="categories">
+<div class="category" onclick="filterAds('عقارات')"><span>🏠</span><b id="c1">عقارات</b></div>
+<div class="category" onclick="filterAds('سيارات')"><span>🚗</span><b id="c2">سيارات</b></div>
+<div class="category" onclick="filterAds('وظائف')"><span>💼</span><b id="c3">وظائف</b></div>
+<div class="category" onclick="filterAds('بيع وشراء')"><span>🛒</span><b id="c4">بيع وشراء</b></div>
+<div class="category" onclick="filterAds('خدمات')"><span>🔧</span><b id="c5">خدمات</b></div>
+<div class="category" onclick="filterAds('أخرى')"><span>📢</span><b id="c6">إعلانات أخرى</b></div>
+</div>
+
+<section class="panel hidden" id="form">
+<h2 id="formTitle">إضافة إعلان جديد</h2>
+<form action="https://docs.google.com/forms/d/e/1FAIpQLSfExample/formResponse" method="get" onsubmit="return sendAd(event)">
+<label id="nameLabel">الاسم</label>
+<input id="name" required placeholder="اكتب اسمك">
+<label id="categoryLabel">القسم</label>
+<select id="category" required>
+<option value="عقارات">عقارات</option>
+<option value="سيارات">سيارات</option>
+<option value="وظائف">وظائف</option>
+<option value="بيع وشراء">بيع وشراء</option>
+<option value="خدمات">خدمات</option>
+<option value="أخرى">أخرى</option>
+</select>
+<label id="titleLabel">عنوان الإعلان</label>
+<input id="title" required placeholder="مثلاً: شقة للبيع">
+<label id="descriptionLabel">تفاصيل الإعلان</label>
+<textarea id="description" rows="4" required placeholder="اكتب التفاصيل"></textarea>
+<label id="phoneLabel">رقم الهاتف</label>
+<input id="phone" type="tel" required placeholder="رقم الهاتف">
+<button class="mainbtn" type="submit" id="sendBtn">إرسال الإعلان للمراجعة</button>
+</form>
+<p id="formNote">سيتم مراجعة الإعلان قبل نشره.</p>
+</section>
+
+<section class="panel" id="adsSection">
+<h2 id="adsTitle">أحدث الإعلانات</h2>
+<input id="search" placeholder="ابحث عن إعلان..." oninput="searchAds()">
+<div id="adsList">لا توجد إعلانات منشورة حالياً.</div>
+</section>
+</main>
+
+<footer>
+<p>سوق سوريا – Syria Market</p>
+<p>منصة إعلانات لخدمة جميع السوريين</p>
+</footer>
+
 <script>
-let en=false;
-function toggleLang(){
-en=!en;
-document.documentElement.lang=en?'en':'ar';
-document.documentElement.dir=en?'ltr':'rtl';
-document.getElementById('title').textContent=en?'All Syria in one place':'كل سوريا في مكان واحد';
-document.getElementById('desc').textContent=en?'Buy, sell, services, property and jobs':'بيع وشراء وخدمات وعقارات ووظائف';
+let ads=[];
+let currentLang='ar';
+const translations={
+ar:{welcome:'أهلاً بكم في سوق سوريا',desc:'منصة تجمع البائعين والمشترين في جميع أنحاء سوريا.',start:'أرسل إعلانك مجاناً',home:'الرئيسية',add:'أضف إعلانك',cats:['عقارات','سيارات','وظائف','بيع وشراء','خدمات','إعلانات أخرى'],form:'إضافة إعلان جديد',name:'الاسم',category:'القسم',title:'عنوان الإعلان',details:'تفاصيل الإعلان',phone:'رقم الهاتف',send:'إرسال الإعلان للمراجعة',note:'سيتم مراجعة الإعلان قبل نشره.',ads:'أحدث الإعلانات',empty:'لا توجد إعلانات منشورة حالياً.',search:'ابحث عن إعلان...',success:'تم تسجيل الإعلان في هذه الصفحة. أرسله للمراجعة قبل النشر.'},
+ku:{welcome:'Bi xêr hatin bazara Sûriyê',desc:'Platformeke ji bo kirîn û firotina li Sûriyê.',start:'Reklama xwe belaş bişîne',home:'Destpêk',add:'Reklamê zêde bike',cats:['Mal û xanî','Erebe','Kar','Kirîn û firotin','Xizmet','Reklamên din'],form:'Reklameke nû',name:'Nav',category:'Beş',title:'Sernavê reklamê',details:'Agahiyên reklamê',phone:'Hejmara telefonê',send:'Ji bo kontrolê bişîne',note:'Berî weşandinê reklam tê kontrolkirin.',ads:'Reklamên dawî',empty:'Niha reklam tune ne.',search:'Li reklamê bigere...'},
+en:{welcome:'Welcome to Syria Market',desc:'A marketplace connecting buyers and sellers across Syria.',start:'Post your ad for free',home:'Home',add:'Post an Ad',cats:['Real Estate','Cars','Jobs','Buy & Sell','Services','Other Ads'],form:'Add a New Ad',name:'Name',category:'Category',title:'Ad Title',details:'Ad Description',phone:'Phone Number',send:'Submit for Review',note:'Your ad will be reviewed before publication.',ads:'Latest Ads',empty:'No published ads yet.',search:'Search ads...'}
+};
+function setLang(lang){
+currentLang=lang;
+let t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==='en'?'ltr':'rtl';
+welcomeTitle.textContent=t.welcome;
+welcomeText.textContent=t.desc;
+startBtn.textContent=t.start;
+homeNav.textContent=t.home;
+addNav.textContent=t.add;
+for(let i=1;i<=6;i++)document.getElementById('c'+i).textContent=t.cats[i-1];
+formTitle.textContent=t.form;
+nameLabel.textContent=t.name;
+categoryLabel.textContent=t.category;
+titleLabel.textContent=t.title;
+descriptionLabel.textContent=t.details;
+phoneLabel.textContent=t.phone;
+sendBtn.textContent=t.send;
+formNote.textContent=t.note;
+adsTitle.textContent=t.ads;
+search.placeholder=t.search;
 }
+function showForm(){form.classList.remove('hidden');form.scrollIntoView({behavior:'smooth'});}
+function showHome(){form.classList.add('hidden');home.scrollIntoView({behavior:'smooth'});}
+function sendAd(e){
+e.preventDefault();
+const ad={name:name.value,category:category.value,title:title.value,description:description.value,phone:phone.value};
+ads.push(ad);
+document.getElementById('adsList').textContent=translations[currentLang].success;
+e.target.reset();
+return false;
+}
+function displayAds(list){
+adsList.innerHTML='';
+if(!list.length){adsList.textContent=translations[currentLang].empty;return;}
+list.forEach(a=>{
+let div=document.createElement('div');
+div.className='ad';
+let h=document.createElement('h3');h.textContent=a.title;
+let p=document.createElement('p');p.textContent=a.category+' — '+a.description;
+let n=document.createElement('p');n.textContent=a.name+' — '+a.phone;
+div.append(h,p,n);adsList.append(div);
+});
+}
+function searchAds(){
+let q=search.value.toLowerCase();
+displayAds(ads.filter(a=>(a.title+' '+a.description+' '+a.category).toLowerCase().includes(q)));
+}
+function filterAds(cat){displayAds(ads.filter(a=>a.category===cat));}
 </script>
-<a href="https://forms.gle/GuJKMMigbjpGCrn56" style="display:block;background:#198754;color:white;padding:15px;text-align:center;border-radius:8px;text-decoration:none;font-size:20px;margin:20px;">
-أضف إعلانك مجاناً
-</a>
 </body>
 </html>
