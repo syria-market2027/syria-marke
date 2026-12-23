@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syria Market - سوق سوريا</title>
+<style>
+body{margin:0;font-family:Arial;background:#f3f7f6;color:#193b40}
+header{background:#087f67;color:white;padding:25px;text-align:center}
+h1{font-size:32px}
+nav{text-align:center;padding:18px;background:white}
+nav a{margin:10px;color:#087f67;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:45px 15px;background:#e1f1ec}
+.hero h2{font-size:28px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px}
+.item{background:white;padding:25px 10px;text-align:center;border-radius:12px;font-size:18px}
+footer{text-align:center;background:#173c42;color:white;padding:25px}
+button{background:#087f67;color:white;padding:12px 25px;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>SYRIA MARKET</h1>
+<p>سوق سوريا</p>
+</header>
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#sections">الأقسام</a>
+<a href="#about">من نحن</a>
+<button onclick="toggleLang()">English / العربية</button>
+</nav>
+<section class="hero">
+<h2 id="title">كل سوريا في مكان واحد</h2>
+<p id="desc">بيع وشراء وخدمات وعقارات ووظائف</p>
+</section>
+<h2 style="text-align:center" id="sections">تصفح الأقسام</h2>
+<div class="categories">
+<div class="item">🛍️<br>بيع وشراء</div>
+<div class="item">🏠<br>عقارات</div>
+<div class="item">💼<br>وظائف</div>
+<div class="item">🔧<br>خدمات ومهن</div>
+<div class="item">🏪<br>محلات وشركات</div>
+<div class="item">🚗<br>سيارات</div>
+</div>
+<section id="about" style="text-align:center;padding:25px">
+<h2>Syria Market</h2>
+<p>منصة رقمية تجمع السوريين داخل سوريا وخارجها.</p>
+</section>
+<footer>© 2026 Syria Market - سوق سوريا</footer>
+<script>
+let en=false;
+function toggleLang(){
+en=!en;
+document.documentElement.lang=en?'en':'ar';
+document.documentElement.dir=en?'ltr':'rtl';
+document.getElementById('title').textContent=en?'All Syria in one place':'كل سوريا في مكان واحد';
+document.getElementById('desc').textContent=en?'Buy, sell, services, property and jobs':'بيع وشراء وخدمات وعقارات ووظائف';
+}
+</script>
+</body>
+</html>
